@@ -1,0 +1,188 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum LanguageCode {
+  JA
+  EN
+  ZH_HANS
+  ZH_HANT
+  KO
+  TH
+  FR
+  ES
+  DE
+  IT
+}
+
+enum VoiceScenario {
+  OVERVIEW
+  TASTING
+  PAIRING
+}
+
+enum QuestionStatus {
+  OPEN
+  ANSWERED
+  DISMISSED
+}
+
+enum AdminRole {
+  EDITOR
+  REVIEWER
+  OWNER
+}
+
+model Product {
+  id              String               @id @default(cuid())
+  slug            String               @unique
+  sku             String?              @unique
+  isPublished     Boolean              @default(false)
+  releasedAt      DateTime?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  translations    ProductTranslation[]
+  voiceFiles      VoiceFile[]
+  favorites       Favorite[]
+  questions       Question[]
+  analytics       ProductAnalytics[]
+  pageViews       PageView[]
+  recommendations Recommendation[]
+}
+
+model ProductTranslation {
+  id                   String       @id @default(cuid())
+  product              Product      @relation(fields: [productId], references: [id])
+  productId            String
+  languageCode         LanguageCode
+  name                 String
+  shortDescription     String
+  tastingNotes         Json?
+  foodPairings         Json?
+  heroImageAlt         String?
+  suggestedServingTemp String?
+  createdAt            DateTime     @default(now())
+  updatedAt            DateTime     @updatedAt
+
+  @@unique([productId, languageCode])
+}
+
+model VoiceFile {
+  id           String        @id @default(cuid())
+  product      Product       @relation(fields: [productId], references: [id])
+  productId    String
+  languageCode LanguageCode
+  scenario     VoiceScenario
+  storageKey   String
+  durationSec  Int
+  transcript   String?
+  createdAt    DateTime      @default(now())
+
+  @@unique([productId, languageCode, scenario])
+}
+
+model Visitor {
+  id              String           @id @default(uuid())
+  fingerprint     String?          @unique
+  firstSeenAt     DateTime         @default(now())
+  lastSeenAt      DateTime         @default(now())
+  lastKnownLocale LanguageCode?
+  consentVersion  String?
+  userAgentHash   String?
+  geoHint         String?
+  pageViews       PageView[]
+  recommendations Recommendation[]
+  favorites       Favorite[]
+  questions       Question[]
+}
+
+model PageView {
+  id         String   @id @default(cuid())
+  visitor    Visitor? @relation(fields: [visitorId], references: [id], onDelete: SetNull)
+  visitorId  String?
+  product    Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productId  String?
+  path       String
+  referrer   String?
+  occurredAt DateTime @default(now())
+
+  @@index([visitorId, occurredAt])
+  @@index([productId, occurredAt])
+}
+
+model Recommendation {
+  id        String   @id @default(cuid())
+  visitor   Visitor  @relation(fields: [visitorId], references: [id], onDelete: Cascade)
+  visitorId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId String
+  source    String
+  rank      Int
+  createdAt DateTime @default(now())
+
+  @@index([visitorId, createdAt])
+  @@index([productId, createdAt])
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  visitor   Visitor  @relation(fields: [visitorId], references: [id], onDelete: Cascade)
+  visitorId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId String
+  createdAt DateTime @default(now())
+
+  @@unique([visitorId, productId])
+  @@index([productId, createdAt])
+}
+
+model Question {
+  id         String         @id @default(cuid())
+  visitor    Visitor        @relation(fields: [visitorId], references: [id], onDelete: Cascade)
+  visitorId  String
+  product    Product?       @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productId  String?
+  prompt     String
+  answer     String?
+  status     QuestionStatus @default(OPEN)
+  modelUsed  String?
+  answeredAt DateTime?
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+  admin      Admin?         @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  adminId    String?
+
+  @@index([visitorId, createdAt])
+  @@index([status])
+}
+
+model ProductAnalytics {
+  id          String   @id @default(cuid())
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId   String
+  metric      String
+  value       Int
+  windowStart DateTime
+  windowEnd   DateTime
+  createdAt   DateTime @default(now())
+
+  @@unique([productId, metric, windowStart, windowEnd])
+  @@index([metric, windowEnd])
+}
+
+model Admin {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  displayName  String?
+  passwordHash String
+  role         AdminRole  @default(EDITOR)
+  lastLoginAt  DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  questions    Question[]
+}
