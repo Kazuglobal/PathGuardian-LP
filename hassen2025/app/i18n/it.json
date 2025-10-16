@@ -6,5 +6,60 @@
   "home": {
     "heroTitle": "Benvenuto nel mondo di Mutsu Hassen",
     "heroDescription": "La fase 1 prepara la base dati e il supporto multilingue. Nuove funzionalità immersive stanno per arrivare."
+  },
+  "products": {
+    "list": {
+      "title": "Selezione di prodotti",
+      "cta": "Vedi dettagli",
+      "empty": "Nessun prodotto è stato ancora pubblicato."
+    },
+    "detail": {
+      "tastingNotesTitle": "Note di degustazione",
+      "tastingNotesFallback": "Le note di degustazione saranno disponibili a breve.",
+      "foodPairingsTitle": "Abbinamenti consigliati",
+      "foodPairingsFallback": "Gli abbinamenti consigliati saranno disponibili a breve.",
+      "servingTemperatureTitle": "Temperatura di servizio consigliata",
+      "audioSectionTitle": "Ascolta la storia",
+      "audioUnavailable": "Le guide audio per questa lingua saranno disponibili a breve.",
+      "transcriptLabel": "Mostra trascrizione",
+      "playLabel": "Riproduci audio",
+      "pauseLabel": "Metti in pausa",
+      "errorLabel": "Impossibile riprodurre l'audio.",
+      "scenario": {
+        "OVERVIEW": "Storia del brand",
+        "TASTING": "Guida alla degustazione",
+        "PAIRING": "Idee di abbinamento"
+      }
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "products": "Catalogo prodotti",
+    "recommendations": "Consigliati"
+  },
+  "recommendations": {
+    "title": "Consigli pensati per te",
+    "intro": "Selezione personalizzata basata sulle tue visite e sulle tendenze del momento.",
+    "empty": "Non abbiamo ancora abbastanza dati per personalizzare i consigli. Consulta prima il catalogo.",
+    "fallback": "Al momento mostriamo le etichette più richieste.",
+    "sourceLabels": {
+      "trending": "Di tendenza",
+      "history": "In base alle tue visite",
+      "ai": "Suggerito dall'AI",
+      "default": "Consigliato"
+    }
+  },
+  "qa": {
+    "title": "Chiedi al concierge della distilleria",
+    "placeholder": "Chiedi consigli di degustazione, abbinamenti o qualsiasi altra curiosità.",
+    "record": "Fai una domanda a voce",
+    "stop": "Ferma la registrazione",
+    "send": "Invia domanda",
+    "unsupported": "Il tuo browser non supporta l’input vocale. Inserisci la domanda dalla tastiera.",
+    "thinking": "Stiamo preparando la risposta…",
+    "success": "Abbiamo ricevuto la tua domanda. La risposta apparirà qui a breve.",
+    "historyTitle": "Domande recenti",
+    "emptyHistory": "Non ci sono ancora domande. Chiedici ciò che ti incuriosisce!",
+    "error": "Impossibile inviare la domanda. Riprova più tardi."
   }
 }

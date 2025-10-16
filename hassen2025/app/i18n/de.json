@@ -6,5 +6,60 @@
   "home": {
     "heroTitle": "Willkommen in der Welt von Mutsu Hassen",
     "heroDescription": "Phase 1 bereitet die Datenbasis und Mehrsprachigkeit vor. Bald folgen neue immersive Funktionen."
+  },
+  "products": {
+    "list": {
+      "title": "Produktauswahl",
+      "cta": "Details ansehen",
+      "empty": "Es wurden noch keine Produkte veröffentlicht."
+    },
+    "detail": {
+      "tastingNotesTitle": "Verkostungsnotizen",
+      "tastingNotesFallback": "Verkostungsnotizen folgen in Kürze.",
+      "foodPairingsTitle": "Empfohlene Pairings",
+      "foodPairingsFallback": "Pairing-Empfehlungen folgen in Kürze.",
+      "servingTemperatureTitle": "Empfohlene Serviertemperatur",
+      "audioSectionTitle": "Geschichte anhören",
+      "audioUnavailable": "Audio-Guides für diese Sprache folgen in Kürze.",
+      "transcriptLabel": "Transkript anzeigen",
+      "playLabel": "Audio abspielen",
+      "pauseLabel": "Audio pausieren",
+      "errorLabel": "Audio konnte nicht wiedergegeben werden.",
+      "scenario": {
+        "OVERVIEW": "Markengeschichte",
+        "TASTING": "Verkostungsleitfaden",
+        "PAIRING": "Pairing-Ideen"
+      }
+    }
+  },
+  "nav": {
+    "home": "Start",
+    "products": "Produkte",
+    "recommendations": "Empfehlungen"
+  },
+  "recommendations": {
+    "title": "Empfehlungen für Sie",
+    "intro": "Individuelle Auswahl anhand Ihres Surfverhaltens und aktueller Trends.",
+    "empty": "Noch keine personalisierten Empfehlungen verfügbar. Bitte stöbern Sie zunächst durch die Produkte.",
+    "fallback": "Derzeit zeigen wir besonders gefragte Produkte.",
+    "sourceLabels": {
+      "trending": "Gerade beliebt",
+      "history": "Basierend auf Ihren Besuchen",
+      "ai": "KI-Empfehlung",
+      "default": "Empfehlung"
+    }
+  },
+  "qa": {
+    "title": "Fragen Sie den Concierge der Brauerei",
+    "placeholder": "Fragen Sie nach Verkostungstipps, Food-Pairings oder allem, was Sie interessiert.",
+    "record": "Frage per Sprache stellen",
+    "stop": "Aufnahme stoppen",
+    "send": "Frage senden",
+    "unsupported": "Ihr Browser unterstützt keine Spracheingabe. Bitte tippen Sie Ihre Frage.",
+    "thinking": "Antwort wird vorbereitet…",
+    "success": "Wir haben Ihre Frage erhalten. Die Antwort erscheint in Kürze hier.",
+    "historyTitle": "Letzte Fragen",
+    "emptyHistory": "Noch keine Fragen – stellen Sie uns ruhig Ihre erste!",
+    "error": "Die Frage konnte nicht gesendet werden. Bitte versuchen Sie es später erneut."
   }
 }

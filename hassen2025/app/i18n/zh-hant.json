@@ -6,5 +6,60 @@
   "home": {
     "heroTitle": "歡迎來到陸奧八仙的世界",
     "heroDescription": "第一階段正在準備資料基礎與多語言支援，敬請期待後續更新。"
+  },
+  "products": {
+    "list": {
+      "title": "產品陣容",
+      "cta": "查看詳情",
+      "empty": "目前尚未發布商品。"
+    },
+    "detail": {
+      "tastingNotesTitle": "品飲筆記",
+      "tastingNotesFallback": "品飲筆記將於稍後提供。",
+      "foodPairingsTitle": "推薦搭配",
+      "foodPairingsFallback": "搭配建議將於稍後提供。",
+      "servingTemperatureTitle": "建議品飲溫度",
+      "audioSectionTitle": "語音導覽",
+      "audioUnavailable": "此語言的語音導覽正在準備中。",
+      "transcriptLabel": "顯示逐字稿",
+      "playLabel": "播放音訊",
+      "pauseLabel": "暫停音訊",
+      "errorLabel": "音訊無法播放。",
+      "scenario": {
+        "OVERVIEW": "品牌故事",
+        "TASTING": "品飲指南",
+        "PAIRING": "搭配靈感"
+      }
+    }
+  },
+  "nav": {
+    "home": "首頁",
+    "products": "產品列表",
+    "recommendations": "推薦"
+  },
+  "recommendations": {
+    "title": "為你推薦",
+    "intro": "根據瀏覽足跡與人氣熱度，精選適合的酒款。",
+    "empty": "目前暫時無法產生個人化推薦，請先瀏覽產品列表。",
+    "fallback": "目前顯示人氣最高的酒款。",
+    "sourceLabels": {
+      "trending": "人氣上升",
+      "history": "依據瀏覽紀錄",
+      "ai": "AI 推薦",
+      "default": "推薦"
+    }
+  },
+  "qa": {
+    "title": "向酒藏客服提問",
+    "placeholder": "想了解品飲技巧、餐酒搭配等內容，都可以直接說出來。",
+    "record": "語音提問",
+    "stop": "停止錄音",
+    "send": "送出問題",
+    "unsupported": "此瀏覽器不支援語音輸入，請改用鍵盤輸入。",
+    "thinking": "AI 正在準備回答…",
+    "success": "我們已收到你的問題，稍後會在此顯示回答。",
+    "historyTitle": "最近的提問",
+    "emptyHistory": "目前還沒有提問，歡迎隨時詢問。",
+    "error": "無法送出問題，請稍後再試。"
   }
 }

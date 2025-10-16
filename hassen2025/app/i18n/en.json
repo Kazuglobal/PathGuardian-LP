@@ -6,5 +6,60 @@
   "home": {
     "heroTitle": "Welcome to the world of Mutsu Hassen",
     "heroDescription": "Phase 1 prepares the data foundation and language support. New immersive features are on the way."
+  },
+  "products": {
+    "list": {
+      "title": "Product Lineup",
+      "cta": "View details",
+      "empty": "No products are published yet."
+    },
+    "detail": {
+      "tastingNotesTitle": "Tasting notes",
+      "tastingNotesFallback": "Tasting notes will be added soon.",
+      "foodPairingsTitle": "Suggested pairings",
+      "foodPairingsFallback": "Pairing suggestions are coming soon.",
+      "servingTemperatureTitle": "Recommended serving temperature",
+      "audioSectionTitle": "Listen to the story",
+      "audioUnavailable": "Audio guides for this language are coming soon.",
+      "transcriptLabel": "Show transcript",
+      "playLabel": "Play audio",
+      "pauseLabel": "Pause audio",
+      "errorLabel": "Unable to play this audio track.",
+      "scenario": {
+        "OVERVIEW": "Brand story",
+        "TASTING": "Tasting guide",
+        "PAIRING": "Pairing inspiration"
+      }
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "recommendations": "Recommendations"
+  },
+  "recommendations": {
+    "title": "Recommended for you",
+    "intro": "Personalised picks based on browsing signals and popularity.",
+    "empty": "We don't have enough data to personalise recommendations yet. Explore the product lineup instead.",
+    "fallback": "Showing trending selections for now.",
+    "sourceLabels": {
+      "trending": "Trending now",
+      "history": "Based on your visits",
+      "ai": "AI suggested",
+      "default": "Recommended"
+    }
+  },
+  "qa": {
+    "title": "Ask the brewery concierge",
+    "placeholder": "Ask about tasting tips, food pairings, or anything you would like to discover.",
+    "record": "Speak your question",
+    "stop": "Stop recording",
+    "send": "Send question",
+    "unsupported": "Your browser does not support speech input. Please type your question instead.",
+    "thinking": "Preparing an answer…",
+    "success": "We received your question. The response will appear here shortly.",
+    "historyTitle": "Recent questions",
+    "emptyHistory": "No questions yet—ask anything you are curious about!",
+    "error": "Unable to submit your question. Please try again later."
   }
 }

@@ -6,5 +6,60 @@
   "home": {
     "heroTitle": "ようこそ、陸奥八仙の世界へ",
     "heroDescription": "フェーズ1ではデータ基盤と多言語対応の準備を整えています。今後のアップデートにご期待ください。"
+  },
+  "products": {
+    "list": {
+      "title": "商品ラインナップ",
+      "cta": "詳しく見る",
+      "empty": "公開中の商品はまだありません。"
+    },
+    "detail": {
+      "tastingNotesTitle": "テイスティングノート",
+      "tastingNotesFallback": "テイスティングノートは準備中です。",
+      "foodPairingsTitle": "おすすめのペアリング",
+      "foodPairingsFallback": "ペアリング情報は準備中です。",
+      "servingTemperatureTitle": "おすすめの提供温度",
+      "audioSectionTitle": "音声で楽しむ",
+      "audioUnavailable": "この言語の音声ガイドは準備中です。",
+      "transcriptLabel": "トランスクリプトを表示",
+      "playLabel": "音声を再生",
+      "pauseLabel": "音声を一時停止",
+      "errorLabel": "音声を再生できませんでした。",
+      "scenario": {
+        "OVERVIEW": "ブランドストーリー",
+        "TASTING": "テイスティングガイド",
+        "PAIRING": "ペアリングガイド"
+      }
+    }
+  },
+  "nav": {
+    "home": "ホーム",
+    "products": "商品一覧",
+    "recommendations": "おすすめ"
+  },
+  "recommendations": {
+    "title": "あなたへのおすすめ",
+    "intro": "閲覧履歴や人気度をもとに、おすすめの商品を紹介します。",
+    "empty": "おすすめを生成できませんでした。商品一覧から気になる銘柄をお選びください。",
+    "fallback": "現在は人気の高い銘柄を表示しています。",
+    "sourceLabels": {
+      "trending": "人気上昇中",
+      "history": "閲覧履歴ベース",
+      "ai": "AIレコメンド",
+      "default": "おすすめ"
+    }
+  },
+  "qa": {
+    "title": "酒蔵コンシェルジュへの質問",
+    "placeholder": "テイスティングのコツや料理との相性など、知りたいことを話しかけてください。",
+    "record": "音声で質問",
+    "stop": "録音を停止",
+    "send": "質問を送信",
+    "unsupported": "このブラウザでは音声入力に対応していません。キーボードでご入力ください。",
+    "thinking": "AIが回答を準備しています…",
+    "success": "質問を受け付けました。準備が整い次第、ここに回答を表示します。",
+    "historyTitle": "最近の質問",
+    "emptyHistory": "まだ質問はありません。気になる点をぜひお聞かせください。",
+    "error": "質問を送信できませんでした。時間をおいて再度お試しください。"
   }
 }

@@ -6,5 +6,60 @@
   "home": {
     "heroTitle": "欢迎来到陆奥八仙的世界",
     "heroDescription": "第一阶段正在准备数据基础和多语言支持，敬请期待接下来的更新。"
+  },
+  "products": {
+    "list": {
+      "title": "产品阵容",
+      "cta": "查看详情",
+      "empty": "目前尚未发布商品。"
+    },
+    "detail": {
+      "tastingNotesTitle": "品饮笔记",
+      "tastingNotesFallback": "品饮笔记即将上线。",
+      "foodPairingsTitle": "推荐搭配",
+      "foodPairingsFallback": "搭配建议即将上线。",
+      "servingTemperatureTitle": "建议饮用温度",
+      "audioSectionTitle": "语音讲解",
+      "audioUnavailable": "该语言的语音讲解正在准备中。",
+      "transcriptLabel": "显示文本",
+      "playLabel": "播放音频",
+      "pauseLabel": "暂停音频",
+      "errorLabel": "音频播放失败。",
+      "scenario": {
+        "OVERVIEW": "品牌故事",
+        "TASTING": "品饮指南",
+        "PAIRING": "搭配灵感"
+      }
+    }
+  },
+  "nav": {
+    "home": "首页",
+    "products": "产品列表",
+    "recommendations": "推荐"
+  },
+  "recommendations": {
+    "title": "为你推荐",
+    "intro": "基于浏览行为和人气，为你呈现适合的酒款。",
+    "empty": "暂时无法生成个性化推荐，请先浏览产品列表。",
+    "fallback": "目前显示的是人气榜单。",
+    "sourceLabels": {
+      "trending": "人气上升",
+      "history": "根据浏览记录",
+      "ai": "AI 推荐",
+      "default": "推荐"
+    }
+  },
+  "qa": {
+    "title": "向酒藏顾问提问",
+    "placeholder": "想了解品饮技巧、餐酒搭配等内容，都可以直接说出来。",
+    "record": "语音提问",
+    "stop": "停止录音",
+    "send": "发送问题",
+    "unsupported": "当前浏览器不支持语音输入，请改用键盘输入。",
+    "thinking": "AI 正在准备回答…",
+    "success": "我们已收到你的问题，稍后将在此显示回复。",
+    "historyTitle": "最近的问题",
+    "emptyHistory": "暂时还没有提问，欢迎随时发问。",
+    "error": "无法发送问题，请稍后再试。"
   }
 }

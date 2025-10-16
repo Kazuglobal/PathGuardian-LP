@@ -1,11 +1,8 @@
-import { fontClassNameFor } from "@/app/fonts";
+import Link from "next/link";
+
 import { getDictionary } from "@/app/i18n/get-dictionary";
-import {
-  defaultLocale,
-  isLocale,
-  locales,
-  type Locale,
-} from "@/app/i18n/settings";
+import { locales } from "@/app/i18n/settings";
+import { normalizeLocale } from "@/lib/locale";
 
 type LocalePageProps = {
   params: { locale: string };
@@ -16,20 +13,24 @@ export function generateStaticParams() {
 }
 
 export default async function LocaleHome({ params }: LocalePageProps) {
-  const locale = normaliseLocale(params.locale);
+  const locale = normalizeLocale(params.locale);
   const dictionary = await getDictionary(locale);
-  const fontClassName = fontClassNameFor(locale);
+  const nav = dictionary.nav;
 
   return (
-    <main className={fontClassName}>
+    <main>
       <p>{dictionary.common.tagline}</p>
       <h1>{dictionary.home.heroTitle}</h1>
       <p>{dictionary.home.heroDescription}</p>
+
+      <div className="home-links">
+        <Link href={`/${locale}/products`} className="home-links__item">
+          {nav.products}
+        </Link>
+        <Link href={`/${locale}/recommendations`} className="home-links__item">
+          {nav.recommendations}
+        </Link>
+      </div>
     </main>
   );
-}
-
-function normaliseLocale(maybeLocale: string): Locale {
-  const candidate = maybeLocale.toLowerCase();
-  return isLocale(candidate) ? candidate : defaultLocale;
 }

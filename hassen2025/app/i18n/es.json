@@ -6,5 +6,60 @@
   "home": {
     "heroTitle": "Bienvenido al mundo de Mutsu Hassen",
     "heroDescription": "La fase 1 prepara la base de datos y el soporte multilingüe. Pronto llegarán nuevas funciones inmersivas."
+  },
+  "products": {
+    "list": {
+      "title": "Colección de productos",
+      "cta": "Ver detalles",
+      "empty": "Aún no hay productos publicados."
+    },
+    "detail": {
+      "tastingNotesTitle": "Notas de cata",
+      "tastingNotesFallback": "Las notas de cata estarán disponibles pronto.",
+      "foodPairingsTitle": "Maridajes sugeridos",
+      "foodPairingsFallback": "Las sugerencias de maridaje estarán disponibles pronto.",
+      "servingTemperatureTitle": "Temperatura de servicio recomendada",
+      "audioSectionTitle": "Escucha la historia",
+      "audioUnavailable": "Las guías de audio para este idioma estarán disponibles pronto.",
+      "transcriptLabel": "Mostrar transcripción",
+      "playLabel": "Reproducir audio",
+      "pauseLabel": "Pausar audio",
+      "errorLabel": "No se puede reproducir este audio.",
+      "scenario": {
+        "OVERVIEW": "Historia de la marca",
+        "TASTING": "Guía de cata",
+        "PAIRING": "Ideas de maridaje"
+      }
+    }
+  },
+  "nav": {
+    "home": "Inicio",
+    "products": "Listado de productos",
+    "recommendations": "Recomendaciones"
+  },
+  "recommendations": {
+    "title": "Recomendaciones para ti",
+    "intro": "Selección personalizada según tu navegación y la popularidad general.",
+    "empty": "Aún no podemos generar recomendaciones personalizadas. Consulta el listado de productos.",
+    "fallback": "Por ahora te mostramos las etiquetas más populares.",
+    "sourceLabels": {
+      "trending": "Tendencia",
+      "history": "Basado en tus visitas",
+      "ai": "Sugerido por IA",
+      "default": "Recomendado"
+    }
+  },
+  "qa": {
+    "title": "Pregunta al concierge de la bodega",
+    "placeholder": "Pregunta sobre notas de cata, maridajes o cualquier detalle que quieras descubrir.",
+    "record": "Preguntar con voz",
+    "stop": "Detener grabación",
+    "send": "Enviar pregunta",
+    "unsupported": "Tu navegador no admite entrada de voz. Por favor, escribe la pregunta.",
+    "thinking": "Preparando una respuesta…",
+    "success": "Recibimos tu pregunta. Publicaremos la respuesta aquí en breve.",
+    "historyTitle": "Preguntas recientes",
+    "emptyHistory": "Aún no hay preguntas. ¡Anímate a preguntar lo que quieras!",
+    "error": "No se pudo enviar la pregunta. Inténtalo de nuevo más tarde."
   }
 }

@@ -103,6 +103,17 @@
 | Phase 5 管理画面 | 認証・商品管理・分析 | `app/api/auth/[...nextauth]/route.ts`、`middleware.ts`、`app/admin/products/page.tsx`、`app/admin/analytics/page.tsx` |
 | デプロイ準備 | Vercel設定 | `vercel.json`、`.env.example`、`README.md` |
 
+
+- [x] Phase 2: `/[locale]/products` 商品一覧ページ
+- [x] Phase 2: `/[locale]/products/[slug]` 商品詳細ページ
+- [x] Phase 2: `AudioPlayer` コンポーネント
+- [x] Phase 3: `/api/recommendations` レコメンドAPI
+- [x] Phase 3: `/[locale]/recommendations` レコメンドページ
+- [x] Phase 3: ナビゲーションとi18nの整備
+
+- [x] Phase 4: `components/VoiceQuestion.tsx` 音声質問UI
+- [x] Phase 4: `/api/qa` QA API
+
 ## 8. 開発ルール & 品質基準
 ### 8.1 コーディング規約
 - TypeScript strictモード前提、型安全なAPIクライアントとバリデーション(Zod)を活用。

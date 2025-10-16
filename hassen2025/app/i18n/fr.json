@@ -6,5 +6,60 @@
   "home": {
     "heroTitle": "Bienvenue dans l'univers de Mutsu Hassen",
     "heroDescription": "La phase 1 prépare la base de données et la prise en charge multilingue. De nouvelles fonctionnalités immersives arrivent bientôt."
+  },
+  "products": {
+    "list": {
+      "title": "Sélection de produits",
+      "cta": "Voir les détails",
+      "empty": "Aucun produit n’est encore publié."
+    },
+    "detail": {
+      "tastingNotesTitle": "Notes de dégustation",
+      "tastingNotesFallback": "Les notes de dégustation seront ajoutées prochainement.",
+      "foodPairingsTitle": "Accords recommandés",
+      "foodPairingsFallback": "Les suggestions d’accords arrivent bientôt.",
+      "servingTemperatureTitle": "Température de service conseillée",
+      "audioSectionTitle": "Écouter l’histoire",
+      "audioUnavailable": "Les guides audio pour cette langue arrivent bientôt.",
+      "transcriptLabel": "Afficher la transcription",
+      "playLabel": "Lire l’audio",
+      "pauseLabel": "Mettre l’audio en pause",
+      "errorLabel": "Impossible de lire cette piste audio.",
+      "scenario": {
+        "OVERVIEW": "Histoire de la marque",
+        "TASTING": "Guide de dégustation",
+        "PAIRING": "Idées d’accords"
+      }
+    }
+  },
+  "nav": {
+    "home": "Accueil",
+    "products": "Catalogue",
+    "recommendations": "Recommandations"
+  },
+  "recommendations": {
+    "title": "Nos recommandations pour vous",
+    "intro": "Une sélection personnalisée à partir de vos visites et des tendances actuelles.",
+    "empty": "Nous n'avons pas encore assez de données pour personnaliser vos recommandations. Parcourez d'abord le catalogue.",
+    "fallback": "Nous affichons pour l’instant les cuvées les plus tendance.",
+    "sourceLabels": {
+      "trending": "Tendance du moment",
+      "history": "Basé sur vos visites",
+      "ai": "Suggestion IA",
+      "default": "Recommandation"
+    }
+  },
+  "qa": {
+    "title": "Posez votre question au concierge",
+    "placeholder": "Demandez des conseils de dégustation, des accords mets-sake ou toute autre curiosité.",
+    "record": "Poser une question à voix haute",
+    "stop": "Arrêter l’enregistrement",
+    "send": "Envoyer la question",
+    "unsupported": "Votre navigateur ne prend pas en charge la saisie vocale. Merci de taper votre question.",
+    "thinking": "Préparation de la réponse…",
+    "success": "Nous avons bien reçu votre question. La réponse s’affichera ici prochainement.",
+    "historyTitle": "Questions récentes",
+    "emptyHistory": "Aucune question pour le moment – n’hésitez pas à lancer la conversation !",
+    "error": "Impossible d’envoyer la question. Réessayez plus tard."
   }
 }
