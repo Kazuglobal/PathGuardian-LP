@@ -322,3 +322,124 @@ h1 {
   margin: 0;
   color: #475569;
 }
+
+.admin-auth {
+  max-width: 420px;
+  margin: 3rem auto;
+  padding: 2rem;
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.admin-auth__form {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-auth__label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.admin-auth__input {
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  font-size: 1rem;
+}
+
+.admin-auth__input:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.admin-auth__submit {
+  padding: 0.75rem 1rem;
+  border-radius: 9999px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-auth__submit:hover,
+.admin-auth__submit:focus {
+  background: #1d4ed8;
+}
+
+.admin-auth__error {
+  margin: 0;
+  color: #b91c1c;
+}
+
+.admin-shell {
+  min-height: 100vh;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.admin-shell__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.admin-shell__brand {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.admin-shell__subtitle {
+  margin: 0.25rem 0 0;
+  color: rgba(241, 245, 249, 0.75);
+}
+
+.admin-shell__nav {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.admin-shell__nav a {
+  color: rgba(241, 245, 249, 0.9);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.admin-shell__nav a:hover,
+.admin-shell__nav a:focus {
+  color: #38bdf8;
+}
+
+.admin-shell__nav button {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: none;
+  background: #1e293b;
+  color: rgba(241, 245, 249, 0.9);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-shell__nav button:hover,
+.admin-shell__nav button:focus {
+  background: #334155;
+}
+
+.admin-shell__content {
+  background: #f8fafc;
+  min-height: calc(100vh - 160px);
+  padding: 2rem;
+  color: #0f172a;
+}

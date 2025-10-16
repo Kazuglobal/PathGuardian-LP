@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { speechRecognitionLocale } from "@/lib/speech";
-
 type VoiceQuestionCopy = {
   title: string;
   placeholder: string;
@@ -267,3 +265,20 @@ type SpeechRecognitionAlternativeLike = {
 type SpeechRecognitionErrorEventLike = {
   error: string;
 };
+
+function speechRecognitionLocale(locale: string) {
+  const map: Record<string, string> = {
+    ja: "ja-JP",
+    en: "en-US",
+    "zh-hans": "zh-CN",
+    "zh-hant": "zh-TW",
+    ko: "ko-KR",
+    th: "th-TH",
+    fr: "fr-FR",
+    es: "es-ES",
+    de: "de-DE",
+    it: "it-IT",
+  };
+
+  return map[locale.toLowerCase()] ?? "en-US";
+}
