@@ -115,7 +115,7 @@
 - [x] Phase 4: `/api/qa` QA API
 
 - [x] Phase 5: NextAuth + Prisma Adapter 設定
-- [ ] Phase 5: 管理UI(商品/分析) 実装
+- [x] Phase 5: 管理UI(商品/分析) 実装
 
 ## 8. 開発ルール & 品質基準
 ### 8.1 コーディング規約

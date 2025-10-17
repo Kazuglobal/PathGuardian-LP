@@ -323,6 +323,162 @@ h1 {
   color: #475569;
 }
 
+.admin-products,
+.admin-analytics {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.admin-products__header,
+.admin-analytics__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.admin-products__subtitle,
+.admin-analytics__subtitle,
+.admin-analytics__hint,
+.admin-products__hint {
+  margin: 0;
+  color: #475569;
+}
+
+.admin-products__hint,
+.admin-analytics__hint {
+  font-size: 0.9rem;
+  max-width: 480px;
+}
+
+.admin-table-wrapper {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.admin-table thead th {
+  background: #0f172a;
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table__primary {
+  display: block;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.admin-table__secondary {
+  display: block;
+  margin-top: 0.25rem;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.admin-table__code {
+  background: rgba(15, 23, 42, 0.08);
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.admin-table--compact th,
+.admin-table--compact td {
+  padding: 0.75rem 1rem;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-badge--published {
+  background: rgba(34, 197, 94, 0.15);
+  color: #166534;
+}
+
+.status-badge--draft {
+  background: rgba(99, 102, 241, 0.15);
+  color: #312e81;
+}
+
+.admin-action-button {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: none;
+  background: #0f172a;
+  color: #f8fafc;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-action-button:hover,
+.admin-action-button:focus {
+  background: #1d4ed8;
+}
+
+.admin-card {
+  background: #ffffff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.admin-card--metric {
+  min-width: 220px;
+}
+
+.admin-card__value {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.admin-card__note {
+  margin: 0;
+  color: #64748b;
+}
+
+.admin-card--full {
+  padding: 2rem;
+}
+
+.admin-analytics__cards {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 960px) {
+  .admin-analytics__cards {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
 .admin-auth {
   max-width: 420px;
   margin: 3rem auto;
