@@ -1,63 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
-generator client {
-  provider = "prisma-client-js"
+model Admin {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  displayName  String?
+  passwordHash String
+  role         AdminRole  @default(EDITOR)
+  lastLoginAt  DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  userId       String?    @unique
+  user         User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questions    Question[]
 }
 
-enum LanguageCode {
-  JA
-  EN
-  ZH_HANS
-  ZH_HANT
-  KO
-  TH
-  FR
-  ES
-  DE
-  IT
+model Favorite {
+  id        String   @id @default(cuid())
+  visitorId String
+  productId String
+  createdAt DateTime @default(now())
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  visitor   Visitor  @relation(fields: [visitorId], references: [id], onDelete: Cascade)
+
+  @@unique([visitorId, productId])
+  @@index([productId, createdAt])
 }
 
-enum VoiceScenario {
-  OVERVIEW
-  TASTING
-  PAIRING
-}
+model PageView {
+  id         String   @id @default(cuid())
+  visitorId  String?
+  productId  String?
+  path       String
+  referrer   String?
+  occurredAt DateTime @default(now())
+  product    Product? @relation(fields: [productId], references: [id])
+  visitor    Visitor? @relation(fields: [visitorId], references: [id])
 
-enum QuestionStatus {
-  OPEN
-  ANSWERED
-  DISMISSED
-}
-
-enum AdminRole {
-  EDITOR
-  REVIEWER
-  OWNER
+  @@index([productId, occurredAt])
+  @@index([visitorId, occurredAt])
 }
 
 model Product {
-  id              String               @id @default(cuid())
-  slug            String               @unique
-  sku             String?              @unique
-  isPublished     Boolean              @default(false)
-  releasedAt      DateTime?
-  createdAt       DateTime             @default(now())
-  updatedAt       DateTime             @updatedAt
-  translations    ProductTranslation[]
-  voiceFiles      VoiceFile[]
-  favorites       Favorite[]
-  questions       Question[]
-  analytics       ProductAnalytics[]
-  pageViews       PageView[]
-  recommendations Recommendation[]
+  id               String               @id @default(cuid())
+  slug             String               @unique
+  sku              String?              @unique
+  isPublished      Boolean              @default(false)
+  releasedAt       DateTime?
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+  favorites        Favorite[]
+  pageViews        PageView[]
+  analytics        ProductAnalytics[]
+  translations     ProductTranslation[]
+  questions        Question[]
+  recommendations  Recommendation[]
+  voiceFiles       VoiceFile[]
+}
+
+model ProductAnalytics {
+  id          String   @id @default(cuid())
+  productId   String
+  metric      String
+  value       Int
+  windowStart DateTime
+  windowEnd   DateTime
+  createdAt   DateTime @default(now())
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, metric, windowStart, windowEnd])
+  @@index([metric, windowEnd])
 }
 
 model ProductTranslation {
   id                   String       @id @default(cuid())
-  product              Product      @relation(fields: [productId], references: [id])
   productId            String
   languageCode         LanguageCode
   name                 String
@@ -68,84 +90,14 @@ model ProductTranslation {
   suggestedServingTemp String?
   createdAt            DateTime     @default(now())
   updatedAt            DateTime     @updatedAt
+  product              Product      @relation(fields: [productId], references: [id])
 
   @@unique([productId, languageCode])
 }
 
-model VoiceFile {
-  id           String        @id @default(cuid())
-  product      Product       @relation(fields: [productId], references: [id])
-  productId    String
-  languageCode LanguageCode
-  scenario     VoiceScenario
-  storageKey   String
-  durationSec  Int
-  transcript   String?
-  createdAt    DateTime      @default(now())
-
-  @@unique([productId, languageCode, scenario])
-}
-
-model Visitor {
-  id              String           @id @default(uuid())
-  fingerprint     String?          @unique
-  firstSeenAt     DateTime         @default(now())
-  lastSeenAt      DateTime         @default(now())
-  lastKnownLocale LanguageCode?
-  consentVersion  String?
-  userAgentHash   String?
-  geoHint         String?
-  pageViews       PageView[]
-  recommendations Recommendation[]
-  favorites       Favorite[]
-  questions       Question[]
-}
-
-model PageView {
-  id         String   @id @default(cuid())
-  visitor    Visitor? @relation(fields: [visitorId], references: [id], onDelete: SetNull)
-  visitorId  String?
-  product    Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
-  productId  String?
-  path       String
-  referrer   String?
-  occurredAt DateTime @default(now())
-
-  @@index([visitorId, occurredAt])
-  @@index([productId, occurredAt])
-}
-
-model Recommendation {
-  id        String   @id @default(cuid())
-  visitor   Visitor  @relation(fields: [visitorId], references: [id], onDelete: Cascade)
-  visitorId String
-  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
-  productId String
-  source    String
-  rank      Int
-  createdAt DateTime @default(now())
-
-  @@index([visitorId, createdAt])
-  @@index([productId, createdAt])
-}
-
-model Favorite {
-  id        String   @id @default(cuid())
-  visitor   Visitor  @relation(fields: [visitorId], references: [id], onDelete: Cascade)
-  visitorId String
-  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
-  productId String
-  createdAt DateTime @default(now())
-
-  @@unique([visitorId, productId])
-  @@index([productId, createdAt])
-}
-
 model Question {
   id         String         @id @default(cuid())
-  visitor    Visitor        @relation(fields: [visitorId], references: [id], onDelete: Cascade)
   visitorId  String
-  product    Product?       @relation(fields: [productId], references: [id], onDelete: SetNull)
   productId  String?
   prompt     String
   answer     String?
@@ -154,38 +106,56 @@ model Question {
   answeredAt DateTime?
   createdAt  DateTime       @default(now())
   updatedAt  DateTime       @updatedAt
-  admin      Admin?         @relation(fields: [adminId], references: [id], onDelete: SetNull)
   adminId    String?
+  admin      Admin?         @relation(fields: [adminId], references: [id])
+  product    Product?       @relation(fields: [productId], references: [id])
+  visitor    Visitor        @relation(fields: [visitorId], references: [id], onDelete: Cascade)
 
-  @@index([visitorId, createdAt])
   @@index([status])
+  @@index([visitorId, createdAt])
 }
 
-model ProductAnalytics {
-  id          String   @id @default(cuid())
-  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
-  productId   String
-  metric      String
-  value       Int
-  windowStart DateTime
-  windowEnd   DateTime
-  createdAt   DateTime @default(now())
+model Recommendation {
+  id        String   @id @default(cuid())
+  visitorId String
+  productId String
+  source    String
+  rank      Int
+  createdAt DateTime @default(now())
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  visitor   Visitor  @relation(fields: [visitorId], references: [id], onDelete: Cascade)
 
-  @@unique([productId, metric, windowStart, windowEnd])
-  @@index([metric, windowEnd])
+  @@index([productId, createdAt])
+  @@index([visitorId, createdAt])
 }
 
-model Admin {
-  id           String    @id @default(cuid())
-  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  userId       String    @unique
-  displayName  String?
-  passwordHash String
-  role         AdminRole @default(EDITOR)
-  lastLoginAt  DateTime?
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-  questions    Question[]
+model Visitor {
+  id              String           @id @default(cuid())
+  fingerprint     String?          @unique
+  firstSeenAt     DateTime         @default(now())
+  lastSeenAt      DateTime         @default(now())
+  lastKnownLocale LanguageCode?
+  consentVersion  String?
+  userAgentHash   String?
+  geoHint         String?
+  favorites       Favorite[]
+  pageViews       PageView[]
+  questions       Question[]
+  recommendations Recommendation[]
+}
+
+model VoiceFile {
+  id           String        @id @default(cuid())
+  productId    String
+  languageCode LanguageCode
+  scenario     VoiceScenario
+  storageKey   String
+  durationSec  Int
+  transcript   String?
+  createdAt    DateTime      @default(now())
+  product      Product       @relation(fields: [productId], references: [id])
+
+  @@unique([productId, languageCode, scenario])
 }
 
 model User {
@@ -233,4 +203,35 @@ model VerificationToken {
   expires    DateTime
 
   @@unique([identifier, token])
+}
+
+enum AdminRole {
+  EDITOR
+  REVIEWER
+  OWNER
+}
+
+enum LanguageCode {
+  JA
+  EN
+  ZH_HANS
+  ZH_HANT
+  KO
+  TH
+  FR
+  ES
+  DE
+  IT
+}
+
+enum QuestionStatus {
+  OPEN
+  ANSWERED
+  DISMISSED
+}
+
+enum VoiceScenario {
+  OVERVIEW
+  TASTING
+  PAIRING
 }

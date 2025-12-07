@@ -55,6 +55,8 @@
 - 翻訳取得: Server Componentで辞書を取得し、`useTranslation` フックでClient側に提供。Contextで現在言語と切替関数を管理。
 - 音声: `components/AudioPlayer` でHowler.jsを統合し、プレイバック制御/アクセシビリティ対応。VoiceQuestionコンポーネントでWeb Speech APIを利用した音声入力を提供。
 - Gemini/ElevenLabs連携はAPI Route経由で実装し、フロントは非同期ステートとインメモリ履歴を保持。
+- ElevenLabs: `ELEVENLABS_VOICE_ID` をデフォルトに、必要に応じて `ELEVENLABS_VOICE_ID_{LOCALE}` で言語別ボイス（例: EN, ZH_HANS, ZH_HANT, KO, TH, FR, ES, VI）を切り替える。モデル/出力形式は `ELEVENLABS_MODEL_ID` / `ELEVENLABS_OUTPUT_FORMAT` で管理。
+- QA（音声/テキスト）: 商品ドキュメントと計画書から抽出した要約を言語別テンプレートで返答し、主要対応言語（日本語・英語・簡体字・繁体字・韓国語・タイ語・フランス語・スペイン語・ドイツ語・イタリア語）をカバーする。
 
 ## 5. ローカル開発環境セットアップ
 1. 前提ツール: Node.js 20 LTS, pnpm 9系, Supabase（本番: マネージド、開発: Supabase CLI or Hosted インスタンス）、OpenSSL (httpsローカル対応を想定)。
@@ -76,6 +78,7 @@
    - 本番環境/CI は `pnpm dlx prisma migrate deploy` を使用し、`prisma/migrations/` の SQL を適用
    - 追加スキーマ検討時は `pnpm dlx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script` で SQL を出力
    - Supabase プロジェクトの PostgreSQL が稼働しており、`DATABASE_URL`（`?sslmode=require` を含む）が到達可能であることを実行前に確認
+   - DB 障害や `.env` 未整備のローカル環境でも公開ページが落ちないよう、`lib/server/products.ts` に静的フェイルバックデータを常備。新規商品追加時は docs/products.md と合わせて同期する運用を徹底
 5. 開発サーバー:
    ```bash
    pnpm dev
@@ -139,6 +142,7 @@
 
 ### 8.4 デザイン/コンテンツ運用
 - 高級感と清潔感を意識したホワイトベース + ブランドカラーアクセント。タッチUIを前提にコンポーネントサイズ/タップ領域を調整。
+- 仮画像: `docs/products.md` にはダミー画像カード（`https://placehold.co/600x400?text=Product+Image` + 注意文）を暫定配置。公開前にブランド素材へ置換し、保存先と解像度の運用ルール（例: `public/images/products/{slug}.jpg`、600×400px 以上）を整備する。
 - 画像/音声アセットはCloud Storage (Vercel Storage/S3等) を検討。ファイルネーミング規約を策定。
 - 翻訳プロセス: 原文(ja) → プロ翻訳 or LLM補助 → レビュー → `app/i18n` に反映。
 
@@ -149,6 +153,7 @@
 - 管理画面セキュリティ: 強固なパスワードポリシー、ログ監査、ログイン試行制限の実装を優先。
 - データ分析負荷: 適切なインデックス、集計テーブルの検討、夜間バッチの設計。
 - Supabase運用: サービスプランの接続上限とレイテンシを監視。メンテナンスウィンドウ中は `DATABASE_URL` の再接続ロジックとバックアップ手順で冗長化。
+- DBフェイルオーバー: Prisma クエリが失敗した際は `lib/server/products.ts` の静的データと `/audio/fallback-sample.wav` を返して閲覧性を維持。障害ログを監視し、復旧後は本番データと整合確認のうえでフェイルバック内容をアップデートする手順を整備。
 - 訪問者IDとプライバシー: Cookie で保持する `visitor_id` の保存期間/削除フローをドキュメント化し、利用者からの削除リクエストに応じられる管理 UI/CLI を提供。
 
 ## 10. キックオフチェックリスト

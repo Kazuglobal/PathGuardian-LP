@@ -31,12 +31,12 @@ export const authConfig: NextAuthOptions = {
           return null;
         }
 
-        const admin = await prisma.admin.findFirst({
-          where: { user: { email: credentials.email.toLowerCase() } },
-          include: { user: true },
+        const email = credentials.email.toLowerCase();
+        const admin = await prisma.admin.findUnique({
+          where: { email },
         });
 
-        if (!admin?.passwordHash || !admin.user?.email) {
+        if (!admin?.passwordHash) {
           return null;
         }
 
@@ -55,9 +55,9 @@ export const authConfig: NextAuthOptions = {
         });
 
         return {
-          id: admin.userId,
-          email: admin.user.email,
-          name: admin.displayName ?? admin.user.email,
+          id: admin.id,
+          email: admin.email,
+          name: admin.displayName ?? admin.email,
           role: admin.role,
         };
       },

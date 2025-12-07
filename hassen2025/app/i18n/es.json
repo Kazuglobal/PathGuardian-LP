@@ -5,7 +5,13 @@
   },
   "home": {
     "heroTitle": "Bienvenido al mundo de Mutsu Hassen",
-    "heroDescription": "La fase 1 prepara la base de datos y el soporte multilingüe. Pronto llegarán nuevas funciones inmersivas."
+    "heroDescription": "La fase 1 prepara la base de datos y el soporte multilingüe. Pronto llegarán nuevas funciones inmersivas.",
+    "heroSlider": {
+      "label": "Destacados de sake recomendados",
+      "previous": "Diapositiva anterior",
+      "next": "Siguiente diapositiva",
+      "slide": "Diapositiva"
+    }
   },
   "products": {
     "list": {
@@ -60,6 +66,10 @@
     "success": "Recibimos tu pregunta. Publicaremos la respuesta aquí en breve.",
     "historyTitle": "Preguntas recientes",
     "emptyHistory": "Aún no hay preguntas. ¡Anímate a preguntar lo que quieras!",
-    "error": "No se pudo enviar la pregunta. Inténtalo de nuevo más tarde."
+    "error": "No se pudo enviar la pregunta. Inténtalo de nuevo más tarde.",
+    "recommendationsTitle": "Coincidencias recomendadas",
+    "recommendationsEmpty": "No encontramos una etiqueta adecuada. Prueba con otras palabras clave.",
+    "recommendationsCta": "Ver detalles",
+    "recommendationsReasonLabel": "Motivo de la recomendación"
   }
 }

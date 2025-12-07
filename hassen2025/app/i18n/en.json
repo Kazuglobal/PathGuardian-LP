@@ -5,7 +5,13 @@
   },
   "home": {
     "heroTitle": "Welcome to the world of Mutsu Hassen",
-    "heroDescription": "Phase 1 prepares the data foundation and language support. New immersive features are on the way."
+    "heroDescription": "Phase 1 prepares the data foundation and language support. New immersive features are on the way.",
+    "heroSlider": {
+      "label": "Featured sake highlights",
+      "previous": "Previous slide",
+      "next": "Next slide",
+      "slide": "Slide"
+    }
   },
   "products": {
     "list": {
@@ -60,6 +66,10 @@
     "success": "We received your question. The response will appear here shortly.",
     "historyTitle": "Recent questions",
     "emptyHistory": "No questions yet—ask anything you are curious about!",
-    "error": "Unable to submit your question. Please try again later."
+    "error": "Unable to submit your question. Please try again later.",
+    "recommendationsTitle": "Recommended matches",
+    "recommendationsEmpty": "We couldn’t find a good match yet. Try different keywords.",
+    "recommendationsCta": "View details",
+    "recommendationsReasonLabel": "Why it matches"
   }
 }

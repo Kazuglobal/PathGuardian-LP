@@ -5,7 +5,13 @@
   },
   "home": {
     "heroTitle": "무츠핫센의 세계에 오신 것을 환영합니다",
-    "heroDescription": "1단계에서는 데이터 기반과 다국어 지원을 준비하고 있습니다. 다음 업데이트를 기대해 주세요."
+    "heroDescription": "1단계에서는 데이터 기반과 다국어 지원을 준비하고 있습니다. 다음 업데이트를 기대해 주세요.",
+    "heroSlider": {
+      "label": "추천 사케 하이라이트",
+      "previous": "이전 슬라이드",
+      "next": "다음 슬라이드",
+      "slide": "슬라이드"
+    }
   },
   "products": {
     "list": {
@@ -60,6 +66,10 @@
     "success": "질문을 접수했습니다. 답변이 준비되면 여기에 표시됩니다.",
     "historyTitle": "최근 질문",
     "emptyHistory": "아직 질문이 없습니다. 궁금한 점을 무엇이든 물어보세요!",
-    "error": "질문을 전송하지 못했습니다. 잠시 후 다시 시도해 주세요."
+    "error": "질문을 전송하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    "recommendationsTitle": "추천 매칭",
+    "recommendationsEmpty": "조건에 맞는 술을 찾지 못했습니다. 다른 키워드를 시도해 주세요.",
+    "recommendationsCta": "자세히 보기",
+    "recommendationsReasonLabel": "추천 이유"
   }
 }

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#gradient)" rx="24" />
+  <g fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M210 90h180l30 120-90 150h-60l-90-150z" opacity="0.65" />
+    <circle cx="300" cy="180" r="45" />
+  </g>
+  <text x="50%" y="82%" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="36" fill="#e2e8f0" opacity="0.9">
+    Mutsu Hassen
+  </text>
+</svg>

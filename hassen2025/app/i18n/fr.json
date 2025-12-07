@@ -5,7 +5,13 @@
   },
   "home": {
     "heroTitle": "Bienvenue dans l'univers de Mutsu Hassen",
-    "heroDescription": "La phase 1 prépare la base de données et la prise en charge multilingue. De nouvelles fonctionnalités immersives arrivent bientôt."
+    "heroDescription": "La phase 1 prépare la base de données et la prise en charge multilingue. De nouvelles fonctionnalités immersives arrivent bientôt.",
+    "heroSlider": {
+      "label": "Sélection de saké à découvrir",
+      "previous": "Diapositive précédente",
+      "next": "Diapositive suivante",
+      "slide": "Diapositive"
+    }
   },
   "products": {
     "list": {
@@ -60,6 +66,10 @@
     "success": "Nous avons bien reçu votre question. La réponse s’affichera ici prochainement.",
     "historyTitle": "Questions récentes",
     "emptyHistory": "Aucune question pour le moment – n’hésitez pas à lancer la conversation !",
-    "error": "Impossible d’envoyer la question. Réessayez plus tard."
+    "error": "Impossible d’envoyer la question. Réessayez plus tard.",
+    "recommendationsTitle": "Correspondances suggérées",
+    "recommendationsEmpty": "Aucune bouteille ne correspond. Essayez d’autres mots-clés.",
+    "recommendationsCta": "Voir les détails",
+    "recommendationsReasonLabel": "Pourquoi ce choix"
   }
 }

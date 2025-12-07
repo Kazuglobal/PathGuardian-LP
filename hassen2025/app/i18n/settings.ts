@@ -1,6 +1,6 @@
 export const locales = [
-  "ja",
   "en",
+  "ja",
   "zh-hans",
   "zh-hant",
   "ko",
@@ -11,9 +11,9 @@ export const locales = [
   "it",
 ] as const;
 
-export const defaultLocale = locales[0];
-
 export type Locale = (typeof locales)[number];
+
+export const defaultLocale: Locale = "en";
 
 export function isLocale(input: string): input is Locale {
   return locales.includes(input.toLowerCase() as Locale);

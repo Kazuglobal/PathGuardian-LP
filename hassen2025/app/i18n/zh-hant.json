@@ -5,7 +5,13 @@
   },
   "home": {
     "heroTitle": "歡迎來到陸奧八仙的世界",
-    "heroDescription": "第一階段正在準備資料基礎與多語言支援，敬請期待後續更新。"
+    "heroDescription": "第一階段正在準備資料基礎與多語言支援，敬請期待後續更新。",
+    "heroSlider": {
+      "label": "精選清酒亮點",
+      "previous": "上一張投影片",
+      "next": "下一張投影片",
+      "slide": "投影片"
+    }
   },
   "products": {
     "list": {
@@ -60,6 +66,10 @@
     "success": "我們已收到你的問題，稍後會在此顯示回答。",
     "historyTitle": "最近的提問",
     "emptyHistory": "目前還沒有提問，歡迎隨時詢問。",
-    "error": "無法送出問題，請稍後再試。"
+    "error": "無法送出問題，請稍後再試。",
+    "recommendationsTitle": "推薦結果",
+    "recommendationsEmpty": "暫時找不到合適的酒款，請嘗試其他關鍵字。",
+    "recommendationsCta": "查看詳情",
+    "recommendationsReasonLabel": "推薦理由"
   }
 }

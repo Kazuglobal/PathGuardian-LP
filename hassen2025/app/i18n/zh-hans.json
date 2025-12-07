@@ -5,7 +5,13 @@
   },
   "home": {
     "heroTitle": "欢迎来到陆奥八仙的世界",
-    "heroDescription": "第一阶段正在准备数据基础和多语言支持，敬请期待接下来的更新。"
+    "heroDescription": "第一阶段正在准备数据基础和多语言支持，敬请期待接下来的更新。",
+    "heroSlider": {
+      "label": "精选清酒亮点",
+      "previous": "上一张幻灯片",
+      "next": "下一张幻灯片",
+      "slide": "幻灯片"
+    }
   },
   "products": {
     "list": {
@@ -60,6 +66,10 @@
     "success": "我们已收到你的问题，稍后将在此显示回复。",
     "historyTitle": "最近的问题",
     "emptyHistory": "暂时还没有提问，欢迎随时发问。",
-    "error": "无法发送问题，请稍后再试。"
+    "error": "无法发送问题，请稍后再试。",
+    "recommendationsTitle": "推荐结果",
+    "recommendationsEmpty": "暂未找到合适的酒款，请尝试其他关键词。",
+    "recommendationsCta": "查看详情",
+    "recommendationsReasonLabel": "推荐理由"
   }
 }

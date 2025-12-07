@@ -5,7 +5,13 @@
   },
   "home": {
     "heroTitle": "Willkommen in der Welt von Mutsu Hassen",
-    "heroDescription": "Phase 1 bereitet die Datenbasis und Mehrsprachigkeit vor. Bald folgen neue immersive Funktionen."
+    "heroDescription": "Phase 1 bereitet die Datenbasis und Mehrsprachigkeit vor. Bald folgen neue immersive Funktionen.",
+    "heroSlider": {
+      "label": "Ausgewählte Sake-Highlights",
+      "previous": "Vorherige Folie",
+      "next": "Nächste Folie",
+      "slide": "Folie"
+    }
   },
   "products": {
     "list": {
@@ -60,6 +66,10 @@
     "success": "Wir haben Ihre Frage erhalten. Die Antwort erscheint in Kürze hier.",
     "historyTitle": "Letzte Fragen",
     "emptyHistory": "Noch keine Fragen – stellen Sie uns ruhig Ihre erste!",
-    "error": "Die Frage konnte nicht gesendet werden. Bitte versuchen Sie es später erneut."
+    "error": "Die Frage konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.",
+    "recommendationsTitle": "Empfohlene Treffer",
+    "recommendationsEmpty": "Kein passender Sake gefunden. Bitte andere Suchwörter versuchen.",
+    "recommendationsCta": "Details ansehen",
+    "recommendationsReasonLabel": "Empfehlungsgrund"
   }
 }

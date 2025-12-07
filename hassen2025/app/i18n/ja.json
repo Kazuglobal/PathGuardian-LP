@@ -5,7 +5,13 @@
   },
   "home": {
     "heroTitle": "ようこそ、陸奥八仙の世界へ",
-    "heroDescription": "フェーズ1ではデータ基盤と多言語対応の準備を整えています。今後のアップデートにご期待ください。"
+    "heroDescription": "フェーズ1ではデータ基盤と多言語対応の準備を整えています。今後のアップデートにご期待ください。",
+    "heroSlider": {
+      "label": "おすすめの日本酒スライド",
+      "previous": "前のスライド",
+      "next": "次のスライド",
+      "slide": "スライド"
+    }
   },
   "products": {
     "list": {
@@ -60,6 +66,10 @@
     "success": "質問を受け付けました。準備が整い次第、ここに回答を表示します。",
     "historyTitle": "最近の質問",
     "emptyHistory": "まだ質問はありません。気になる点をぜひお聞かせください。",
-    "error": "質問を送信できませんでした。時間をおいて再度お試しください。"
+    "error": "質問を送信できませんでした。時間をおいて再度お試しください。",
+    "recommendationsTitle": "おすすめ候補",
+    "recommendationsEmpty": "条件に合う商品が見つかりませんでした。別のキーワードでもお試しください。",
+    "recommendationsCta": "詳しく見る",
+    "recommendationsReasonLabel": "おすすめ理由"
   }
 }

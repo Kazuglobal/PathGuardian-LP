@@ -3,9 +3,12 @@ import { NextResponse } from "next/server";
 
 import { defaultLocale } from "@/app/i18n/settings";
 import { normalizeLocale } from "@/lib/locale";
+import { prisma } from "@/lib/prisma";
 import { askQuestion, listRecentQuestions } from "@/lib/server/questions";
+import { generateSpeechFromText } from "@/lib/server/tts";
 
 const VISITOR_COOKIE = "visitor_id";
+const NINETY_DAYS_IN_SECONDS = 60 * 60 * 24 * 90;
 
 export async function GET(request: Request) {
   const visitorId = cookies().get(VISITOR_COOKIE)?.value;
@@ -19,11 +22,10 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const visitorId = cookies().get(VISITOR_COOKIE)?.value;
-
-  if (!visitorId) {
-    return NextResponse.json({ error: "Visitor not identified" }, { status: 400 });
-  }
+  const cookieStore = cookies();
+  let visitorId = cookieStore.get(VISITOR_COOKIE)?.value ?? null;
+  let isNewVisitor = false;
+  let response: NextResponse | null = null;
 
   let body: unknown;
   try {
@@ -50,19 +52,60 @@ export async function POST(request: Request) {
     typeof locale === "string" ? locale : defaultLocale,
   );
 
+  // Force English for both text and voice to reduce ElevenLabs credit usage
+  const englishLocale = 'en';
+
+  if (!visitorId) {
+    visitorId = crypto.randomUUID();
+    isNewVisitor = true;
+  }
+
+  await prisma.visitor.upsert({
+    where: { id: visitorId },
+    update: { lastSeenAt: new Date() },
+    create: { id: visitorId },
+  });
+
   try {
-    const question = await askQuestion({
+    const { question, recommendations } = await askQuestion({
       visitorId,
       prompt,
       productId: typeof productId === "string" ? productId : undefined,
-      locale: normalisedLocale,
+      locale: englishLocale,
     });
 
-    return NextResponse.json({ question });
+    // Generate English voice
+    const speech =
+      question.answer && question.answer.trim().length > 0
+        ? await generateSpeechFromText({
+            text: question.answer,
+            locale: englishLocale,
+          })
+        : { src: null, mimeType: null };
+
+    response = NextResponse.json({
+      question,
+      audio: speech.src ? speech : null,
+      recommendations,
+    });
   } catch (error) {
-    return NextResponse.json(
+    response = NextResponse.json(
       { error: error instanceof Error ? error.message : "Failed to submit question" },
       { status: 500 },
     );
   }
+
+  if (isNewVisitor && visitorId) {
+    response.cookies.set({
+      name: VISITOR_COOKIE,
+      value: visitorId,
+      httpOnly: true,
+      secure: true,
+      sameSite: "lax",
+      maxAge: NINETY_DAYS_IN_SECONDS,
+      path: "/",
+    });
+  }
+
+  return response;
 }
